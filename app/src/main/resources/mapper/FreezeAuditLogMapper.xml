@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mini.library.mapper.FreezeAuditLogMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO freeze_audit_log (reader_id, reason, overdue_count)
+        VALUES (#{readerId}, #{reason}, #{overdueCount})
+    </insert>
+
+</mapper>

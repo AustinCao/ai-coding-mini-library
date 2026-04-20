@@ -1,0 +1,9 @@
+id: UC-01-happy
+provider: mock
+model: mock-sonnet-4-5
+simulated_input_tokens: 2050
+simulated_output_tokens: 2420
+simulated_latency_ms: 5800
+simulated_cost_usd: 0.044
+# 此 response 基于 Sonnet 4.5 真实输出（脱敏），代表"带完整 Context 的首版合规输出"
+# 对应书第十一章 §11.4 中 Sonnet 4.5 行，首版合规率 88%

@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: mini-library
+  datasource:
+    url: jdbc:mysql://localhost:3306/mini_library?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:seed.sql
+      mode: never   # 生产不自动初始化；测试用 Testcontainers 单独控制
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.mini.library.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+library:
+  rule:
+    overdue-days: 30        # 超期天数阈值（CASESPEC §4 UC-05）
+    freeze-threshold: 3     # 超期本数阈值
+    renew-days: 15          # 续借天数（CASESPEC §4 UC-03）
+
+logging:
+  level:
+    com.mini.library: DEBUG
+    org.mybatis: INFO

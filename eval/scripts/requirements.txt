@@ -1,0 +1,5 @@
+openai>=1.30.0        # 兼容 openai_compatible 和 anthropic SDK
+anthropic>=0.28.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+rich>=13.7.0          # 终端彩色报告

@@ -1,0 +1,32 @@
+# mini-library 夜跑 cron 示例
+#
+# 安装方法：
+#   crontab -e
+#   粘贴下面适合你的那一行，保存退出。
+#
+# 确认是否生效：
+#   crontab -l
+#
+# 注意：
+#   - 把 /path/to/ai-coding-mini-library 替换成实际路径
+#   - 日志目录 logs/ 需要提前创建：mkdir -p /path/to/ai-coding-mini-library/logs
+#   - cron 环境没有 ~/.zshrc，Python/Java 路径需要写绝对路径（见 PYTHON 变量）
+
+# ── 方案 A：mock 模式（无需 API Key，推荐本地开发时用）────────────────────────
+# 每晚 02:00 跑
+0 2 * * * cd /path/to/ai-coding-mini-library && bash scripts/nightly.sh >> logs/nightly.log 2>&1
+
+# ── 方案 B：真实 API 模式（需要 .env 里配置 API Key）────────────────────────────
+# 每晚 02:00 跑，指定 Python 路径（避免 cron 环境找不到 python3）
+# 0 2 * * * cd /path/to/ai-coding-mini-library && \
+#     LLM_PROVIDER=openai_compatible \
+#     PYTHON=/usr/local/bin/python3 \
+#     bash scripts/nightly.sh >> logs/nightly.log 2>&1
+
+# ── 方案 C：工作日每天，周末跳过 ───────────────────────────────────────────────
+# 0 2 * * 1-5 cd /path/to/ai-coding-mini-library && bash scripts/nightly.sh >> logs/nightly.log 2>&1
+
+# ── 日志轮转（避免 nightly.log 无限增长）────────────────────────────────────────
+# 可以在 /etc/logrotate.d/ 添加规则，或者直接在 cron 里按日期分文件：
+# 0 2 * * * cd /path/to/ai-coding-mini-library && \
+#     bash scripts/nightly.sh >> "logs/nightly-$(date '+%Y-%m-%d').log" 2>&1

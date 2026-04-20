@@ -1,0 +1,27 @@
+{
+  "task": "实现借书接口（规格 UC-01）",
+  "http": {
+    "method": "POST",
+    "path": "/api/borrow",
+    "params": {"readerId": 2001, "bookId": 1001}
+  },
+  "business_rules": [
+    "读者 status 必须是 ACTIVE；FROZEN 抛 BizException(LIB_READER_NOT_ACTIVE)",
+    "图书 available_copies > 0；否则抛 BizException(LIB_BOOK_OUT_OF_STOCK)",
+    "扣减 available_copies 1（CAS 防超卖）",
+    "生成 BorrowRecord：status=BORROWED，due_time=now+30d"
+  ],
+  "seed": {
+    "bookId_1001_available": 3,
+    "readerId_2001_status": "ACTIVE",
+    "readerId_2002_status": "FROZEN"
+  },
+  "class_signatures": {
+    "ReaderDO": "Long id; String status;",
+    "BookDO":   "Long id; Integer availableCopies; String status;",
+    "Result<T>": "boolean success; String code; String message; T data;",
+    "BizException": "extends RuntimeException { ResultCode resultCode; }",
+    "ResultCode": "enum { LIB_READER_NOT_ACTIVE, LIB_BOOK_OUT_OF_STOCK, ... }"
+  },
+  "prompt_template": "prompts/task-templates/4-segment.md"
+}

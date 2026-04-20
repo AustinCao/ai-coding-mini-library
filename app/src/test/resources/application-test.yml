@@ -1,0 +1,10 @@
+# Testcontainers 会动态注入 spring.datasource.*；此文件仅覆盖非 DS 配置
+spring:
+  sql:
+    init:
+      mode: always   # 测试时自动执行 schema.sql + seed.sql
+
+logging:
+  level:
+    com.mini.library: DEBUG
+    org.testcontainers: WARN

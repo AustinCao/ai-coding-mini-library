@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mini.library.mapper.BorrowRecordMapper">
+
+    <resultMap id="recordResultMap" type="com.mini.library.domain.BorrowRecordDO">
+        <id     column="id"           property="id"/>
+        <result column="book_id"      property="bookId"/>
+        <result column="reader_id"    property="readerId"/>
+        <result column="borrow_time"  property="borrowTime"/>
+        <result column="due_time"     property="dueTime"/>
+        <result column="return_time"  property="returnTime"/>
+        <result column="status"       property="status"/>
+        <result column="gmt_create"   property="gmtCreate"/>
+        <result column="gmt_modified" property="gmtModified"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO borrow_record (book_id, reader_id, borrow_time, due_time, status)
+        VALUES (#{bookId}, #{readerId}, #{borrowTime}, #{dueTime}, #{status})
+    </insert>
+
+    <select id="selectById" resultMap="recordResultMap">
+        SELECT id, book_id, reader_id, borrow_time, due_time, return_time, status, gmt_create, gmt_modified
+        FROM borrow_record
+        WHERE id = #{id}
+    </select>
+
+    <!--
+        统计 reader 超期的 BORROWED 记录数（对应 CASESPEC §4 UC-05 判据）。
+        只统计 status=BORROWED 的记录，排除已 RETURNED / OVERDUE 的。
+        注意：此处 overdueDays 与 RuleConfig.overdueDays 保持一致，由调用方传入，不硬编码。
+    -->
+    <select id="countOverdue" resultType="int">
+        SELECT COUNT(*)
+        FROM borrow_record
+        WHERE reader_id  = #{readerId}
+          AND status     = 'BORROWED'
+          AND due_time   &lt; DATE_SUB(NOW(), INTERVAL #{overdueDays} DAY)
+    </select>
+
+    <update id="updateStatus">
+        UPDATE borrow_record
+        SET status       = #{status},
+            return_time  = #{returnTime},
+            gmt_modified = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

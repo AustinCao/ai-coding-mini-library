@@ -1,0 +1,72 @@
+name: Nightly Regression
+
+on:
+  # 每晚 UTC 18:00（北京时间次日 02:00）自动触发
+  schedule:
+    - cron: "0 18 * * *"
+  # 允许手动触发（用于调试或临时验证）
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "LLM provider (mock / openai_compatible)"
+        required: false
+        default: "mock"
+
+env:
+  # CI 默认 mock 模式；如需真实 API，在 repo Settings → Secrets 里添加
+  LLM_PROVIDER: ${{ github.event.inputs.provider || 'mock' }}
+
+jobs:
+  regression:
+    name: Regression (${{ github.event.inputs.provider || 'mock' }})
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 检出代码 ──────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── Java 环境 ─────────────────────────────────────────────────────────
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      # ── Python 环境 ───────────────────────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r eval/scripts/requirements.txt
+
+      # ── Step 1：Java 单测 ─────────────────────────────────────────────────
+      - name: Run mvn test (Mockito, no Docker needed)
+        working-directory: app
+        run: mvn test -B
+
+      # ── Step 2：Harness 语义断言 (mock) ──────────────────────────────────
+      - name: Run harness golden cases
+        run: |
+          python harness/runtime/runner.py --all --provider ${{ env.LLM_PROVIDER }}
+
+      # ── Step 3：上传报告 ──────────────────────────────────────────────────
+      - name: Upload nightly report
+        if: always()   # 失败时也上传，方便查因
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-report-${{ github.run_id }}
+          path: |
+            eval/out/summary.json
+            eval/out/*.log
+            eval/out/report-*.md
+          retention-days: 14
+
+      # ── 可选：真实 API 模式（需在 Secrets 里配置）────────────────────────
+      # 在 repo Settings → Secrets and variables → Actions 中添加：
+      #   LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+      # 然后把 env.LLM_PROVIDER 改为 openai_compatible 即可。

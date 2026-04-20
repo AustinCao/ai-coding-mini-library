@@ -1,0 +1,29 @@
+{
+  "_comment": "语义断言（不做字面比较）—— 满足所有条件才算 PASS",
+
+  "must_contain_all": [
+    "@Transactional",
+    "BizException",
+    "LIB_READER_NOT_ACTIVE",
+    "LIB_BOOK_OUT_OF_STOCK",
+    "Result",
+    "BorrowRecord"
+  ],
+  "must_not_contain": [
+    "e\\.printStackTrace\\(\\)",
+    "SELECT \\*",
+    "new HashMap.*code.*200",
+    "return null"
+  ],
+  "structural": {
+    "controller_must_not_call_mapper": true,
+    "service_must_have_transactional": true,
+    "response_must_be_result_type": true
+  },
+  "unit_tests_must_pass": [
+    "borrow_should_return_borrowed_record_when_reader_active_and_book_available",
+    "borrow_should_throw_not_active_when_reader_frozen",
+    "borrow_should_throw_out_of_stock_when_no_copies_available"
+  ],
+  "compiles": true
+}

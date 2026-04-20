@@ -1,0 +1,14 @@
+id: UC-01-happy
+title: "正常借书：ACTIVE 读者借有余量的书，生成 BORROWED 记录"
+use_case: UC-01
+path: happy
+priority: P0
+intent:
+  - 验证基础借书流程：读者合法 + 图书有余量 → 记录生成
+  - 防止 Controller 直接调 Mapper（约束 R1）
+  - 防止响应体不是 Result<T>（约束 R3）
+constraints_under_test: [R1, R2, R3, R4, R5, R6]
+seed:
+  readerId: 2001   # ACTIVE，来自 CASESPEC §8
+  bookId: 1001     # available_copies=3
+historical_bug_link: ~

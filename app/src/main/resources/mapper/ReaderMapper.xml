@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mini.library.mapper.ReaderMapper">
+
+    <resultMap id="readerResultMap" type="com.mini.library.domain.ReaderDO">
+        <id     column="id"           property="id"/>
+        <result column="card_no"      property="cardNo"/>
+        <result column="name"         property="name"/>
+        <result column="phone"        property="phone"/>
+        <result column="status"       property="status"/>
+        <result column="gmt_create"   property="gmtCreate"/>
+        <result column="gmt_modified" property="gmtModified"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="readerResultMap">
+        SELECT id, card_no, name, phone, status, gmt_create, gmt_modified
+        FROM reader
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE reader
+        SET status       = #{status},
+            gmt_modified = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
