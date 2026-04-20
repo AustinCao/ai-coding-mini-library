@@ -24,7 +24,7 @@
 
 ```bash
 # 1. 克隆
-git clone https://github.com/AustinCao/ai-coding-mini-library.git
+git clone https://github.com/austincao/ai-coding-mini-library.git
 cd ai-coding-mini-library
 
 # 2. Java 单测（Mockito 层，无需 Docker）
@@ -88,7 +88,7 @@ python eval/scripts/run_eval.py
 
 ## 配套书籍
 
-[ai-coding-book](https://github.com/AustinCao/ai-coding-book) — 书的规格文件与 PDF / ePub 下载
+[ai-coding-book](https://github.com/austincao/ai-coding-book) — 书的规格文件与 PDF / ePub 下载
 
 ---
 
