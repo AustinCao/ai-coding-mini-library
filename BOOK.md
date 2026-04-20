@@ -23,7 +23,7 @@
 
 ```bash
 # 1. 克隆
-git clone https://github.com/YOUR_ORG/ai-coding-mini-library.git
+git clone https://github.com/austincao/ai-coding-mini-library.git
 cd ai-coding-mini-library
 
 # 2. 编译 + 单测（不需要 MySQL，Testcontainers 会自动起）
